@@ -1,41 +1,66 @@
-## Week 1: OOPs in JS from Zero
+> Rule: 1 hour/day, 1 topic deep per day. If a topic needs 2 days, it gets 2 days.
 
-- [X] Day 1: Why OOP? Procedural vs OOP
-- [X] Day 2: Objects, Classes, Constructor, this
+### Total: 45 Days
+
+## Phase 1: OOPs in JS (Day 1-8) - 8 Days
+
+- [X] Day 1: Why OOP? Procedural vs OOP ✅ DONE (10/10)
+- [X] Day 2: Objects, Classes, Constructor, this ✅ DONE (9.2/10)
 - Day 3: Encapsulation + Abstraction
 - Day 4: Inheritance + Polymorphism
 - Day 5: Composition over Inheritance + Interfaces in JS
-- Day 6: #private, Getters/Setters, Static, super(), instanceof
-- Day 7: Revision + Mini Quiz + Build a small BankAccount class
+- Day 6: #private, Getters/Setters
+- Day 7: Static, super(), instanceof
+- Day 8: Phase 1 Revision + Mini Project: BankAccount System + Mistakes Log Review
 
-## Week 2: SOLID + Clean Code + UML Approach
+## Phase 2: SOLID + Clean Code + Approach (Day 9-17) - 9 Days
 
-- Day 8: Single Responsibility + Open/Closed
-- Day 9: Liskov + Interface Segregation + Dependency Inversion
-- Day 10: DRY, KISS, YAGNI + Clean Code
-- Day 11: How to approach ANY LLD problem in interview
-- Day 12: Class Diagram Relationships: Association, Aggregation, Composition, Inheritance
-- Day 13: Functional vs Non-Functional Requirements + Extensibility
-- Day 14: Revision + Design a Library on paper (no code yet)
+- Day 9: Single Responsibility + Open/Closed
+- Day 10: Liskov + Interface Segregation + Dependency Inversion
+- Day 11: DRY, KISS, YAGNI + Clean Code
+- Day 12: How to Approach ANY LLD Problem (Requirements -> Use Cases -> Design)
+- Day 13: Class Diagram Relationships + Sequence Diagram
+- Day 14: Functional vs Non-Functional + Enums, Validation, Error Handling
+- Day 15: Extensibility + Trade-offs + Concurrency Basics
+- Day 16: Mini-Mock #1 (15 min design only) + Feedback
+- Day 17: Phase 2 Revision + 60-Second Drill (Explain SOLID in 60 sec each)
 
-## Week 3: Design Patterns
+## Phase 3: Design Patterns - ALL 13 Deep (Day 18-30) - 13 Days
+> 1 pattern per day, each with Problem -> Solution -> JS Code -> Interview Question -> Trade-off
 
-- Day 15: Creational: Singleton, Factory, Builder, Prototype
-- Day 16: Structural: Adapter, Decorator, Facade, Proxy
-- Day 17: Behavioral: Observer, Strategy, Command
-- Day 18: Behavioral: State, Chain of Responsibility
-- Day 19: Pattern Identification Drill: "Which pattern for which problem?"
-- Day 20: Revision + Pattern Mix Quiz
-- Day 21: Buffer / Catch-up Day
+- Day 18: Singleton
+- Day 19: Factory
+- Day 20: Builder
+- Day 21: Prototype
+- Day 22: Adapter
+- Day 23: Decorator
+- Day 24: Facade
+- Day 25: Proxy
+- Day 26: Observer
+- Day 27: Strategy
+- Day 28: Command
+- Day 29: State
+- Day 30: Chain of Responsibility + Phase 3 Revision (Pattern Identification Drill)
 
-## Week 4: Machine Coding Problems
+## Phase 4: Machine Coding - ALL 12 Problems Fully Coded (Day 31-42) - 12 Days
 
-- Day 22: Parking Lot + LRU Cache / Rate Limiter
-- Day 23: Splitwise + Vending Machine
-- Day 24: BookMyShow + ATM Machine
-- Day 25: Elevator System + Tic Tac Toe / Snake & Ladder
-- Day 26: E-commerce Cart & Inventory + Uber / Cab Booking
-- Day 27: Library Management + WhatsApp / Chat System (LLD level)
-- Day 28: Full Mock Interview #1 (45 min)
-- Day 29: Full Mock Interview #2 (45 min) + Feedback
-- Day 30: Final Revision, Cheat Sheet, Interview Checklist
+> 1 problem per day, fully coded + 3 test cases + concurrency question
+
+- Day 31: Parking Lot
+- Day 32: Splitwise / Expense Sharing
+- Day 33: BookMyShow / Movie Ticket Booking
+- Day 34: Elevator System
+- Day 35: ATM Machine
+- Day 36: Library Management System
+- Day 37: Snake & Ladder / Chess / Tic Tac Toe (you choose 1 deep + 2 design)
+- Day 38: Rate Limiter / LRU Cache
+- Day 39: Flipkart / Amazon - E-commerce Cart & Inventory
+- Day 40: Uber / Cab Booking
+- Day 41: WhatsApp / Chat System (LLD level)
+- Day 42: Vending Machine
+
+## Phase 5: Interview Simulation + Final (Day 43-45) - 3 Days
+
+- Day 43: Full Mock Interview #1 (45 min) + Score + Feedback Report
+- Day 44: Full Mock Interview #2 (45 min) + Score + Feedback Report
+- Day 45: Final Revision - Cheat Sheet + Mistakes Log + Interview Checklist + Next Steps
