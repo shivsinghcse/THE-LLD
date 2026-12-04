@@ -1,7 +1,7 @@
 ## Week 1: OOPs in JS from Zero
 
-- Day 1: Why OOP? Procedural vs OOP
-- Day 2: Objects, Classes, Constructor, this
+- [X] Day 1: Why OOP? Procedural vs OOP
+- [X] Day 2: Objects, Classes, Constructor, this
 - Day 3: Encapsulation + Abstraction
 - Day 4: Inheritance + Polymorphism
 - Day 5: Composition over Inheritance + Interfaces in JS
