@@ -186,3 +186,103 @@ car1.brake(200); // Becomes 0, not -20
 - State becomes invalid, e.g., negative speed/balance. Then every other function breaks.
 
 
+# Day 2: Objects, Classes, Constructor, this
+
+## Class:
+- `class` is a factory / blueprint to create many similar Objects.
+
+    ```js
+    class ClassName{
+        constructor(){
+            // code
+        }
+
+        // code
+    }
+    ```
+
+## Objects:
+- Objects are the actual things created from the class.
+- Objects in JS store data in `key: value` pairs.
+
+    ```js
+    const user = {
+        name: "Aman",
+        age: 22
+    };
+
+    // how to create object from class
+    const objectName = new class(arguments);
+    ```
+## Constructor
+- `Constructor` is just a special function inside the Class that runs automatically when you create a new Object.
+- Its job is to set up the starting / initial state.
+
+## `this`
+- `this` refers to current object.
+- `this` means: this particular object that I'm working on right now.
+
+```js
+const car1 = new Car("Fortuner"); // here this refers to car1 object
+const car2 = new Car("Thar"); // here this refers to car2 object
+```
+## What happens when you create an Object from class
+```js
+class User {
+  // Constructor runs AUTOMATICALLY when you do `new User(...)`
+  constructor(name, age) {
+    // `this` = the new object being created right now
+    this.name = name;
+    this.age = age;
+    this.isActive = true; // Default state - we set it, caller doesn't
+  }
+
+  // Method - behaviour
+  introduce() {
+    // `this.name` means "THIS object's name"
+    console.log(`Hi, I am ${this.name}, age ${this.age}`);
+  }
+}
+
+// Creating objects from the Class
+const user1 = new User("Aman", 22);
+const user2 = new User("Priya", 25);
+
+user1.introduce(); // Hi, I am Aman, age 22
+user2.introduce(); // Hi, I am Priya, age 25
+
+console.log(user1.name); // Aman
+console.log(user2.name); // Priya
+```
+
+- When you write `new User("Aman", 22)`
+    1. JS creates an empty object `{}`
+    2. It calls the `constructor("Aman", 22)`
+    3. Inside constructor `this` points to that empty object, and fills `this.name` = "Aman"
+    4. It returns that filled object and store it in `user1`
+> No `new` means `no object`, If you forget `new`, `this` will be `undefined` and your code breaks.
+
+```js
+class Counter {
+  constructor() {
+    this.count = 0;
+  }
+  increment() {
+    this.count++;
+    console.log(this.count);
+  }
+}
+
+const c1 = new Counter();
+c1.increment(); // 1 - `this` is c1, correct
+
+const myFunc = c1.increment;
+myFunc(); // BUG! `this` is lost. In strict mode, error. In normal mode, NaN / undefined.
+```
+> `this` depends on **How you call the function**, not where you wrote it.
+```js
+c1.increment()
+// this is c1
+myFunc()
+// this is lost
+```
