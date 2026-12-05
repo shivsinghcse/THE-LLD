@@ -411,3 +411,151 @@ s1.getMarks() // 100
 ### Q3. Think: Why do we use a Getter (getBalance()) instead of just making balance public? Give 2 reasons.
 - If we make `balance` public it can be `mutated` out side of the class.
 - With a Getter, I can add validation / logic later. For example, getBalance(pin) checks PIN before showing balance. If balance was public, I can't check PIN — anyone can just read it. `Getter = Controlled Access`.
+
+# Day 4: Inheritance and Polymorphism
+
+## Inheritance
+- `Child reuses Parent's code`
+- If you have a `Vehicle` class with `start()` and `stop()`, a `Car` and a `Bike` don't need to write those again. They just inherit them from `Vehicle` and add their own special things.
+
+## Polymorphism 
+- `Same method name, different behaviour.`
+- `Vehicle` has `makeSound()`. `Car` says "Beep Beep", `Bike` says "Vroom Vroom". `Same method name, different output`. The caller just calls `makeSound()`, it doesn't care which vehicle it is.
+
+> In JS we do Inheritance with `extends` and `super()`.
+> extends = Child inherits from Parent
+> `super()` = Call Parent's constructor
+
+```js
+// PARENT class
+class Vehicle {
+  constructor(brand) {
+    this.brand = brand;
+  }
+
+  start() {
+    console.log(`${this.brand} started`);
+  }
+
+  // This method will be OVERRIDDEN by children - Polymorphism
+  makeSound() {
+    console.log("Some generic sound");
+  }
+}
+
+// CHILD 1 - inherits from Vehicle
+class Car extends Vehicle {
+  constructor(brand, seats) {
+    super(brand); // MUST call super() first - it calls Parent's constructor
+    this.seats = seats;
+  }
+
+  // Polymorphism: Same name, different behaviour
+  makeSound() {
+    console.log(`${this.brand} Car says: Beep Beep!`);
+  }
+
+  // Child's own method
+  openSunroof() {
+    console.log("Sunroof opened");
+  }
+}
+
+// CHILD 2
+class Bike extends Vehicle {
+  constructor(brand) {
+    super(brand);
+  }
+
+  makeSound() {
+    console.log(`${this.brand} Bike says: Vroom Vroom!`);
+  }
+}
+
+const myCar = new Car("Fortuner", 7);
+const myBike = new Bike("Royal Enfield");
+
+myCar.start();      // Fortuner started - Inherited from Parent, no need to rewrite
+myBike.start();     // Royal Enfield started - Inherited
+
+myCar.makeSound();  // Fortuner Car says: Beep Beep! - Overridden
+myBike.makeSound(); // Royal Enfield Bike says: Vroom Vroom! - Overridden
+
+// Polymorphism in action: Same loop, different behaviour
+const vehicles = [myCar, myBike];
+for (const v of vehicles) {
+  v.makeSound(); // JS automatically calls the RIGHT version
+}
+```
+- 2 Rules Interviewers Always Ask:
+
+  - Why must `super()` be first? Because Parent must set up its part `(this.brand)` before Child adds its own part `(this.seats)`. If you use this before `super()`, JS throws an `error: Must call super constructor before accessing 'this'`.
+  - What is Method Overriding? When Child writes a method with the same name as Parent, Child's version wins. That's Polymorphism.
+
+## Polymorphism with instanceof
+```js
+console.log(myCar instanceof Car);     // true
+console.log(myCar instanceof Vehicle);  // true - because Car extends Vehicle
+console.log(myBike instanceof Car);     // false
+```
+
+> Inheritance is about **reusing** code. Polymorphism is about **redefining** code. Inheritance: Car uses Vehicle.start() as-is. Polymorphism: Car and Bike both have makeSound(), but with different behaviour.
+
+```js
+class Employee {
+    constructor(name, salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    work() {
+        console.log(`${this.name} is working.`)
+    }
+}
+
+class Developer extends Employee {
+    constructor(name, salary) {
+        super(name, salary)
+    }
+
+    work() {
+        console.log(`${this.name} is writing code`)
+    }
+
+    debug() {
+        console.log(`debugging...`)
+    }
+}
+
+class Manager extends Employee {
+    constructor(name, salary) {
+        super(name, salary)
+    }
+
+    work() {
+        console.log(`${this.name} is managing team`)
+    }
+
+    conductMeeting() {
+        console.log(`Conducting meeting...`)
+    }
+}
+
+const dev1 = new Developer("Shiv", 90000)
+const man1 = new Manager("Sweta", 120000)
+
+dev1.work()
+man1.work()
+
+const employees = [dev1, man1];
+for(let employee of employees){
+    employee.work()
+}
+
+console.log(dev1.salary)
+console.log(man1.salary)
+```
+
+> Interviewer Rule: Child constructor must accept everything Parent needs, and pass it via super().
+
+### >>> add code in day 3 notes
