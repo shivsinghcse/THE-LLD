@@ -357,9 +357,37 @@ console.log(acc.getBalance(1235)) // Wrong PIN
 ```
 
 
-Abstraction in Code - Another Example
+- Abstraction in Code - Another Example
 
+```js
+class CoffeeMachine{
+    // User only calls this ONE simple method
+    makeCofee(type){
+        this.#boilWater();
+        this.#grindBeans();
+        this.#brew(type);
+        console.log(`Your ${type} is ready!`);
+    }
 
+    // All complex steps are PRIVATE - user doesn't need to see them
+
+    #boilWater(){
+        console.log(`Water boiling...`);
+    }
+
+    #grindBeans(){
+        console.log(`Grinding beans...`)
+    }
+
+    #brew(type){
+        console.log(`Brewing ${type}...`)
+    }
+}
+
+const machine = new CoffeeMachine('Cappuccino');
+
+machine.makeCofee() // User sees only makeCoffee(), not the 3 complex steps inside
+```
 
 
 ### Q1. Theory: In your own words, what's the difference between Encapsulation and Abstraction? Use ATM or CoffeeMachine analogy.
@@ -558,4 +586,4 @@ console.log(man1.salary)
 
 > Interviewer Rule: Child constructor must accept everything Parent needs, and pass it via super().
 
-### >>> add code in day 3 notes
+
