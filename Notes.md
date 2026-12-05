@@ -4,11 +4,11 @@
 
 - Procedural code keeps data and functions separate. It works for small scripts, but fails at scale because of 3 reasons: `No Encapsulation`, `No Reusability`, `Hard to Maintain`. OOPs bundles `data + behaviour` together into a `Class`, so each object manages its `own state` safely.
 
-    - Example: Imagine a real product like Flipkart. You have 10,000 users, 50,000 products, 1000 orders. If you keep all data and functions separate, it becomes a mess. Anyone can change anyone's balance by mistake. You can't tell which function belongs to which data.
+    - Example: Imagine a real product like Flipkart. You have 10,000 users, 5000 products, 1000 orders. If you keep all data and functions separate, it becomes a mess. Anyone can change anyone's data by mistake. You can't tell *which function belongs to which data*.
 
-    - OOPs solves this by bundling data + behaviour together into one box called an `Object / Class`.
+    - **OOPs** solves this by bundling `data + behaviour` together into one box called an `Object / Class`.
 
-- **Why OOPs : To organize large code, to hide complexity, and to reuse code safely, and protect data.**
+- **Why OOPs : To organize large code, to hide complexity, to reuse code safely, and protect data.**
 
 ###  Example: Clean JavaScript Code
 
@@ -286,3 +286,128 @@ c1.increment()
 myFunc()
 // this is lost
 ```
+
+# Day 3: Encapsulation + Abstraction
+
+## Encapsulation 
+- Encapsulation means `Packing + Protecting`.
+- Pack `data + methods` together in a class, and protect the data so nobody outside can mess with it directly.
+
+## Abstraction 
+- Abstraction means Hiding complexity, Showing only what matters.
+
+## Encapsulation vs Abstraction
+> Encapsulation is HOW you hide (using private variables). Abstraction is WHAT you hide (the complex details).
+
+## Private variable 
+- We do Encapsulation with private variables
+- Private variable starts with `#`
+- If a variable starts with `#`, only methods inside the `class` can touch it. Outside code cannot.
+
+```js
+class BankAccount {
+    // #balance is PRIVATE - outside code cannot do account.#balance
+    #balance;
+    #pin;
+
+    constructor(owner, pin, initialBalance){
+        this.owner = owner;
+        this.#pin = pin;
+        this.#balance = initialBalance;
+    }
+
+    // PUBLIC methods - this is the Abstraction (simple interface)
+
+    withdraw(amount, enteredPin){
+        if(enteredPin != this.#pin){
+            console.log(`Wrong PIN`);
+            return;
+        }
+
+        if(amount <= 0 || amount > this.#balance){
+            console.log(`Invalid amount`);
+            return;
+        }
+
+        this.#balance = this.#balance - amount;
+        console.log(`Withdrawn ${amount}. Balance: ${this.#balance}`);
+    }
+
+    // Getter - safe way to SEE balance without changing it
+    getBalance(enteredPin){
+        if(enteredPin != this.#pin){
+            return `Wrong PIN`;
+        }
+        return this.#balance;
+    }
+}
+
+const acc = new BankAccount("Ashutosh Singh", 1432, 5000);
+
+acc.withdraw(1200, 1432)
+acc.withdraw(1200, 1234)
+
+
+
+// console.log(acc.#balance); // SyntaxError: Private field '#balance' must be declared
+console.log(acc.balance) // undefined - because real balance is #balance, not balance
+
+console.log(acc.getBalance(1432)) // 3800 - Safe way to see it
+console.log(acc.getBalance(1235)) // Wrong PIN
+```
+
+
+Abstraction in Code - Another Example
+
+
+
+
+### Q1. Theory: In your own words, what's the difference between Encapsulation and Abstraction? Use ATM or CoffeeMachine analogy.
+- Encapsulation tells that HOW to hide and Abstraction tells WHAT to hide.
+- Encapsulation bundle `data+function` together and put it into a class, to provide saftey, so another data is not able to manipulate other.
+- Abstraction hides the complexity (behind the scene working / complex working)
+- For example ATM hides the money and gives you methods for withdraw(), checkBalance(), resetPin() etc this is encapsulation, how to count money is abstraction.
+
+### Q2.  Code: Create a Student class with Encapsulation.
+/*
+- Private fields: #marks, #name
+- Constructor takes name, sets #marks = 0
+- Method addMarks(marks) -> if marks < 0 or > 100, reject. Else add to #marks but #marks should never go above 100 (use Math.min like we did for Car).
+- Getter getMarks() -> returns #marks
+- Create a student, try to add 150 marks, try to hack with student.#marks = 999, see what happens.
+*/
+
+```js
+class Student{
+  #marks;
+  #name;
+  constructor(name){
+    this.#name = name;
+    this.#marks = 0;
+  }
+
+  addMarks(marks){
+    if(marks < 0 || marks > 100){
+      console.log(`Invalid marks!`);
+      return;
+    }
+    this.#marks = Math.min(100, this.#marks+marks);
+    console.log(`Marks of ${this.#name} is ${this.#marks}`);
+  }
+
+  getMarks(){
+    return this.#marks;
+  }
+}
+
+const s1 = new Student("Shiv");
+s1.addMarks(50); 
+s1.addMarks(80); 
+s1.getMarks() // 100
+// s1.#marks = 999; // SyntaxError: Private field '#marks' must be declared in an enclosing class
+```
+
+
+### Q3. Think: Why do we use a Getter (getBalance()) instead of just making balance public? Give 2 reasons.
+- If we make `balance` public it can be `mutated` out side of the class.
+- With a Getter, I can add validation / logic later. For example, getBalance(pin) checks PIN before showing balance. If balance was public, I can't check PIN — anyone can just read it. `Getter = Controlled Access`.
