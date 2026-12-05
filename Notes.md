@@ -1,66 +1,288 @@
-> Rule: 1 hour/day, 1 topic deep per day. If a topic needs 2 days, it gets 2 days.
+# Day 1: Why OOP? Procedural vs OOP
 
-### Total: 45 Days
+## Why OOPs?
 
-## Phase 1: OOPs in JS (Day 1-8) - 8 Days
+- Procedural code keeps data and functions separate. It works for small scripts, but fails at scale because of 3 reasons: `No Encapsulation`, `No Reusability`, `Hard to Maintain`. OOPs bundles `data + behaviour` together into a `Class`, so each object manages its `own state` safely.
 
-- [X] Day 1: Why OOP? Procedural vs OOP ✅ DONE (10/10)
-- [X] Day 2: Objects, Classes, Constructor, this ✅ DONE (9.2/10)
-- Day 3: Encapsulation + Abstraction
-- Day 4: Inheritance + Polymorphism
-- Day 5: Composition over Inheritance + Interfaces in JS
-- Day 6: #private, Getters/Setters
-- Day 7: Static, super(), instanceof
-- Day 8: Phase 1 Revision + Mini Project: BankAccount System + Mistakes Log Review
+    - Example: Imagine a real product like Flipkart. You have 10,000 users, 50,000 products, 1000 orders. If you keep all data and functions separate, it becomes a mess. Anyone can change anyone's balance by mistake. You can't tell which function belongs to which data.
 
-## Phase 2: SOLID + Clean Code + Approach (Day 9-17) - 9 Days
+    - OOPs solves this by bundling data + behaviour together into one box called an `Object / Class`.
 
-- Day 9: Single Responsibility + Open/Closed
-- Day 10: Liskov + Interface Segregation + Dependency Inversion
-- Day 11: DRY, KISS, YAGNI + Clean Code
-- Day 12: How to Approach ANY LLD Problem (Requirements -> Use Cases -> Design)
-- Day 13: Class Diagram Relationships + Sequence Diagram
-- Day 14: Functional vs Non-Functional + Enums, Validation, Error Handling
-- Day 15: Extensibility + Trade-offs + Concurrency Basics
-- Day 16: Mini-Mock #1 (15 min design only) + Feedback
-- Day 17: Phase 2 Revision + 60-Second Drill (Explain SOLID in 60 sec each)
+- **Why OOPs : To organize large code, to hide complexity, and to reuse code safely, and protect data.**
 
-## Phase 3: Design Patterns - ALL 13 Deep (Day 18-30) - 13 Days
-> 1 pattern per day, each with Problem -> Solution -> JS Code -> Interview Question -> Trade-off
+###  Example: Clean JavaScript Code
 
-- Day 18: Singleton
-- Day 19: Factory
-- Day 20: Builder
-- Day 21: Prototype
-- Day 22: Adapter
-- Day 23: Decorator
-- Day 24: Facade
-- Day 25: Proxy
-- Day 26: Observer
-- Day 27: Strategy
-- Day 28: Command
-- Day 29: State
-- Day 30: Chain of Responsibility + Phase 3 Revision (Pattern Identification Drill)
+- Procedural (BAD for large apps):
+    ```js
+    // Data is separate from functions - anyone can mess it up
+    let account1Balance = 5000;
+    let account2Balance = 10000;
 
-## Phase 4: Machine Coding - ALL 12 Problems Fully Coded (Day 31-42) - 12 Days
+    function withdraw(balance, amount) {
+    return balance - amount;
+    }
 
-> 1 problem per day, fully coded + 3 test cases + concurrency question
+    account1Balance = withdraw(account1Balance, 1000);
+    console.log(account1Balance); // 4000
+    // Problem: What if someone does account1Balance = -9999? No protection.
+    ```
 
-- Day 31: Parking Lot
-- Day 32: Splitwise / Expense Sharing
-- Day 33: BookMyShow / Movie Ticket Booking
-- Day 34: Elevator System
-- Day 35: ATM Machine
-- Day 36: Library Management System
-- Day 37: Snake & Ladder / Chess / Tic Tac Toe (you choose 1 deep + 2 design)
-- Day 38: Rate Limiter / LRU Cache
-- Day 39: Flipkart / Amazon - E-commerce Cart & Inventory
-- Day 40: Uber / Cab Booking
-- Day 41: WhatsApp / Chat System (LLD level)
-- Day 42: Vending Machine
+- OOPs Way (GOOD):
+    ```js
+    class BankAccount {
+    constructor(owner, balance = 0) {
+        this.owner = owner;
+        this.balance = balance;
+    }
 
-## Phase 5: Interview Simulation + Final (Day 43-45) - 3 Days
+    withdraw(amount) {
+        if (amount > this.balance) {
+        console.log("Not enough balance");
+        return;
+        }
+        this.balance -= amount;
+        console.log(`${this.owner} withdrew ${amount}. New balance: ${this.balance}`);
+    }
+    }
 
-- Day 43: Full Mock Interview #1 (45 min) + Score + Feedback Report
-- Day 44: Full Mock Interview #2 (45 min) + Score + Feedback Report
-- Day 45: Final Revision - Cheat Sheet + Mistakes Log + Interview Checklist + Next Steps
+    const amanAccount = new BankAccount("Aman", 5000);
+    const priyaAccount = new BankAccount("Priya", 10000);
+
+    amanAccount.withdraw(1000); // Aman withdrew 1000. New balance: 4000
+    priyaAccount.withdraw(2000); // Priya withdrew 2000. New balance: 8000
+    ```
+- In OOPs, each account protects its *own* balance. `amanAccount` cannot accidentally change `priyaAccount`'s balance.
+
+##  Procedural vs OOP
+
+| Aspect | Procedural Programming | Object-Oriented Programming (OOP) |
+|---|---|---|
+| **Structure** | Data and functions are separate. | Data and functions are bundled together inside a class. |
+| **Example** | `let balance = 5000;`<br>`function withdraw() {}` | `class Account { balance; withdraw() {} }` |
+| **Safety** | Data can be accessed and modified directly, e.g., `balance = -9999`. | Encapsulation allows controlled access to data through methods with validation. |
+| **Reusability** | Code may need to be repeated for different users. | Write a class once and create multiple objects from it. |
+| **Maintenance** | Changes may need to be made in multiple places. | Fixing a bug in the class can benefit all its objects. |
+## 4 Pillars of OOPs
+- **Encapsulation** - Packing data + methods together, hiding inside details
+- **Abstraction** - Show only what is needed, hide how it works
+- **Inheritance** - Child reuses Parent's code
+- **Polymorphism** - Same method name, different behaviour
+
+### Q1. Theory: In your own words, why would Google or Flipkart NOT use procedural code for their whole app? Give 2 reasons.
+
+- **Answer 1**: Google and Flipkart should not write the procedural code in their app because `Procedural code fails at scale` because of :
+    1. **`No Encapsulation`**: data and functions are separate so `anyone can change anyone's data`
+    2. **`No Reusability`**: you have to copy paste logic for every action(user/product)
+    3. **`Hard to Maintain`**: one small change can break 100 things (places).
+
+### Q2. Code - Convert this procedural code to OOP:
+```js
+let carName = "Swift";
+let carSpeed = 0;
+
+function accelerate(speed) {
+  carSpeed = carSpeed + speed;
+  console.log(carName + " is now at " + carSpeed);
+}
+```
+- Create a Car class with constructor(name), property speed, and method accelerate(speed). Then create 2 cars and accelerate them separately.
+-  Just add a brake(speed) method that decreases speed but never goes below 0.
+
+```js
+class Car{
+    constructor(carName){
+        this.carName = carName;
+        this.carSpeed = 0;
+    }
+
+    
+    accelerate(speed){
+        if(speed <= 0){
+            console.log(`Speed can not be ${speed}.`);
+            return;
+        }
+    
+        this.carSpeed += speed;
+        console.log(`${this.carName} is now at ${this.carSpeed}`);
+    }
+
+    brake(speed){
+        if(speed <= 0){
+            console.log(`Invalid speed.`);
+            return;
+        }
+        
+        this.carSpeed = Math.max(0, this.carSpeed - speed);
+        console.log(`${this.carName} is now at ${this.carSpeed}.`)
+    }
+}
+
+const car1 = new Car('Fortuner');
+const car2 = new Car('Safari');
+const car3 = new Car('Alto');
+
+car1.accelerate(180);
+car1.brake(50)
+car2.accelerate(140);
+car2.brake(-150);
+car2.brake(150)
+car3.accelerate(-140);
+
+```
+
+### Q3. Think: If you have 100 users in an app, why is it better to create 100 objects from ONE User class, instead of writing 100 separate sets of variables?
+
+- To create a 100 users from a *user* class is *better* because class provide **blueprint** and we can create actual **objects** from them like we creating users from *user* class.
+- It provide code **reusability** (means respecting **DRY** principle) and **maintainability** and code become extensible like i have to change at only one place not 100.
+
+## Key Vocabulary (Use these words)
+- **Class = Blueprint, Object = House** made from blueprint
+- **DRY** = Don't Repeat Yourself - Write logic once in Class
+- **Encapsulation** = Packing data + methods together
+- **State** = Data inside object (e.g., `this.carSpeed`)
+- **Behaviour** = Methods of object (e.g., `accelerate()`, `brake()`)
+
+## The Perfect Code Pattern (Memorize this structure)
+```js
+class Car {
+  constructor(carName) {
+    this.carName = carName;
+    this.carSpeed = 0; // 1. Default state INSIDE constructor, don't take from caller
+  }
+
+  accelerate(speed) {
+    if (speed <= 0) { // 2. Always validate input
+      console.log("Invalid speed");
+      return;
+    }
+    this.carSpeed += speed; // 3. Update state
+    console.log(`${this.carName} is now at ${this.carSpeed}`); // 4. Log = State (never lie)
+  }
+
+  brake(speed) {
+    if (speed <= 0) {
+      console.log("Invalid speed");
+      return;
+    }
+    // 5. Handle edge case: Never let state go negative
+    this.carSpeed = Math.max(0, this.carSpeed - speed);
+    console.log(`${this.carName} is now at ${this.carSpeed}`);
+  }
+}
+
+const car1 = new Car('Fortuner'); // Each object has its OWN state
+car1.accelerate(180);
+car1.brake(200); // Becomes 0, not -20
+```
+
+## 3 Golden Rules for LLD Interviews
+1. **Don't trust the caller**: Set default state inside constructor. `new Car('Fortuner')` not `new Car('Fortuner', 0)`
+
+2. **Always validate**: Check `speed <= 0` before changing state.
+
+3. **Log == State**: If you print "speed is 0", you **MUST** have done `this.carSpeed = 0` before printing
+
+> **Question: What happens if you don't validate?**
+- State becomes invalid, e.g., negative speed/balance. Then every other function breaks.
+
+
+# Day 2: Objects, Classes, Constructor, this
+
+## Class:
+- `class` is a factory / blueprint to create many similar Objects.
+
+    ```js
+    class ClassName{
+        constructor(){
+            // code
+        }
+
+        // code
+    }
+    ```
+
+## Objects:
+- Objects are the actual things created from the class.
+- Objects in JS store data in `key: value` pairs.
+
+    ```js
+    const user = {
+        name: "Aman",
+        age: 22
+    };
+
+    // how to create object from class
+    const objectName = new class(arguments);
+    ```
+## Constructor
+- `Constructor` is just a special function inside the Class that runs automatically when you create a new Object.
+- Its job is to set up the starting / initial state.
+
+## `this`
+- `this` refers to current object.
+- `this` means: this particular object that I'm working on right now.
+
+```js
+const car1 = new Car("Fortuner"); // here this refers to car1 object
+const car2 = new Car("Thar"); // here this refers to car2 object
+```
+## What happens when you create an Object from class
+```js
+class User {
+  // Constructor runs AUTOMATICALLY when you do `new User(...)`
+  constructor(name, age) {
+    // `this` = the new object being created right now
+    this.name = name;
+    this.age = age;
+    this.isActive = true; // Default state - we set it, caller doesn't
+  }
+
+  // Method - behaviour
+  introduce() {
+    // `this.name` means "THIS object's name"
+    console.log(`Hi, I am ${this.name}, age ${this.age}`);
+  }
+}
+
+// Creating objects from the Class
+const user1 = new User("Aman", 22);
+const user2 = new User("Priya", 25);
+
+user1.introduce(); // Hi, I am Aman, age 22
+user2.introduce(); // Hi, I am Priya, age 25
+
+console.log(user1.name); // Aman
+console.log(user2.name); // Priya
+```
+
+- When you write `new User("Aman", 22)`
+    1. JS creates an empty object `{}`
+    2. It calls the `constructor("Aman", 22)`
+    3. Inside constructor `this` points to that empty object, and fills `this.name` = "Aman"
+    4. It returns that filled object and store it in `user1`
+> No `new` means `no object`, If you forget `new`, `this` will be `undefined` and your code breaks.
+
+```js
+class Counter {
+  constructor() {
+    this.count = 0;
+  }
+  increment() {
+    this.count++;
+    console.log(this.count);
+  }
+}
+
+const c1 = new Counter();
+c1.increment(); // 1 - `this` is c1, correct
+
+const myFunc = c1.increment;
+myFunc(); // BUG! `this` is lost. In strict mode, error. In normal mode, NaN / undefined.
+```
+> `this` depends on **How you call the function**, not where you wrote it.
+```js
+c1.increment()
+// this is c1
+myFunc()
+// this is lost
+```
